@@ -13,9 +13,10 @@ p{margin:8px 0 0;max-width:62ch}a{color:inherit}img{display:block;max-width:100%
 .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
 .pe{background:var(--pe)}.li{background:var(--li)}.pu{background:var(--pu);color:#fff}.wh{background:#fff}
 .g{display:grid;gap:16px;margin-top:24px}.c{border-radius:16px;padding:22px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hero{position:relative;background:#1FA3A8 url(surf.jpg) 50% 40%/cover;min-height:clamp(330px,46vw,500px);display:flex;align-items:flex-end}
+.hero{position:relative;background:#1FA3A8;overflow:hidden;min-height:clamp(330px,46vw,500px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:-7%;background:url(surf.jpg) 50% 40%/cover;animation:mar 16s ease-in-out infinite alternate}@keyframes mar{from{transform:translate(-2.5%,1.5%) rotate(-.6deg)}to{transform:translate(2.5%,-2%) rotate(.8deg) scale(1.04)}}
 .hero img{position:absolute;right:0;top:0;width:clamp(120px,19vw,220px)}
-.hero div{background:var(--bg);padding:32px 36px 12px max(5vw,16px);border-radius:0 24px 0 0;width:min(780px,92%)}
+.hero div{position:relative;background:var(--bg);padding:32px 36px 12px max(5vw,16px);border-radius:0 24px 0 0;width:min(780px,92%)}
 .hero p{font-weight:600;color:var(--pu)}
 .bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .seg{display:flex;flex-wrap:wrap;background:#fff;border-radius:12px;padding:4px;border:0;margin:0}
@@ -29,16 +30,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--dk);outline-offset:
 #chart button:hover{background:#f4f1ea}#chart button[aria-pressed=true]{background:var(--li)}#chart .off{opacity:.32}
 .co{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 10%}
 .co span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center}
-.co i{font-style:normal;font-size:13px;white-space:nowrap}.co b{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--pu);transition:height .3s}.co .f b{background:#F08A63}
+.co i{font-style:normal;font-size:13px;white-space:nowrap}.co b{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--pu);transition:height .7s cubic-bezier(.2,.8,.2,1)}.co .f b{background:#F08A63}
 em{display:block;width:8px;height:8px;border-radius:8px;margin:4px auto 0}em.on{background:var(--ink)}
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:14px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;background:var(--k)}
 dl{margin:14px 0 0}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff44}dt{max-width:60%}dd{margin:0;font-weight:700}
 .nav{display:flex;justify-content:space-between;align-items:center}.nav button{width:44px;height:44px;border-radius:12px;border:0;background:#fff;color:var(--pu);font:700 20px Inter;cursor:pointer}
 .reel{grid-template-columns:260px minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px)}.reel img{border-radius:18px;border:5px solid #fff;width:100%}
 .big{font-size:clamp(50px,9vw,104px)}.st{grid-template-columns:repeat(4,minmax(0,1fr))}.st .n{font-size:clamp(22px,2.6vw,31px)}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;margin-top:10px}.row u{display:block;height:20px;border-radius:5px;background:var(--pu);min-width:3px;transition:width .3s}.row b{text-align:right}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;margin-top:10px}.row u{display:block;height:20px;border-radius:5px;background:var(--pu);min-width:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}.row b{text-align:right}
 .note{font-size:14px}footer{font-size:14px}
 @media(max-width:760px){.kp,.st{grid-template-columns:repeat(2,minmax(0,1fr))}.ex,.reel,.two{grid-template-columns:minmax(0,1fr)}.reel img{max-width:220px;margin:auto}.co{padding:0 3%}#chart{flex-basis:260px}#chart i{display:none}.c{padding:18px}.wh.ch{padding:14px 8px}.row{grid-template-columns:124px minmax(0,1fr) 50px}.hero div{padding-right:22px}.seg button{padding:0 12px}}
+@media(prefers-reduced-motion:no-preference){.pre .co b{height:0!important}.pre .row u{width:0!important}.pre h2,.pre .c{transform:translateY(26px)}h2,.c{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.reel img{animation:flota 6s ease-in-out infinite alternate}@keyframes flota{from{transform:translateY(-7px) rotate(-1.2deg)}to{transform:translateY(7px) rotate(1.2deg)}}}
+.n{font-variant-numeric:tabular-nums}#play{border:0;border-radius:12px;background:var(--dk);color:#fff;font:600 16px Inter,sans-serif;min-height:52px;padding:0 20px;cursor:pointer}
+#prog{height:5px;border-radius:5px;background:#ffffff40;margin-top:16px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="hero"><img src="logo.jpg" alt="Hotel Rockaway"><div><h1>Septiembre cambió el año de Rockaway</h1><p>Resultados 2026 en Instagram y Facebook, del 1 de enero al 26 de diciembre</p></div></header>
@@ -46,7 +51,7 @@ dl{margin:14px 0 0}dl div{display:flex;justify-content:space-between;gap:12px;pa
 <section class="band" style="padding-top:20px"><div class="in"><div class="bar"><div class="seg" id="per" role="group" aria-label="Etapa del año"></div></div><p id="pt" aria-live="polite"></p><div class="g kp" id="kpi"></div></div></section>
 
 <section class="band pe"><div class="in"><h2>Toca un mes para ver qué pasó</h2>
-<div class="bar"><div class="seg" id="met" role="group" aria-label="Métrica"></div><div class="seg" id="red" role="group" aria-label="Red"></div></div>
+<div class="bar"><div class="seg" id="met" role="group" aria-label="Métrica"></div><div class="seg" id="red" role="group" aria-label="Red"></div><button type="button" id="play">Reproducir el año</button></div>
 <div class="g ex"><div class="c wh ch"><div id="chart"></div><div class="key" id="key"></div></div>
 <div class="c pu" id="det" aria-live="polite"></div></div>
 <p class="note" id="mn"></p></div></section>
@@ -72,6 +77,11 @@ const N=[exp,'Hubo campaña de descubrimiento. El reel del 12 de febrero sumó 6
 const P={todo:['Todo el año',0,12,'De una etapa de pruebas a una línea editorial definida.'],a:['Enero a agosto',0,8,'Exploración: se probaron temas y formatos, con tres campañas de descubrimiento.'],b:['Septiembre a diciembre',8,12,'Nueva línea editorial: 69% de las vistas y 87% de los seguidores netos de Instagram, sin campañas.']};
 const A={ig:{t:'629 seguidores: 55.5% hombres y 44.5% mujeres. El 77.7% vive en México.',e:[8.3,37.2,36,12.1,5.4,1],c:[['CDMX',13.7],['Sta. Ma. Colotepec',6.5],['Oaxaca de Juárez',5.6],['Puerto Escondido',3.5],['Puebla',1.7],['Monterrey',1.6],['Zapopan',1.3]]},
 fb:{t:'5,584 seguidores: 63.9% mujeres y 36.1% hombres. El 88.2% vive en México.',e:[2.1,32.8,39.7,17,5.7,2.7],c:[['Oaxaca de Juárez',14],['CDMX',11.5],['Puerto Escondido',10.7],['Puebla',2.1],['Ecatepec',1.3],['Monterrey',1.3],['Pinotepa',1.1]]}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// número que cuenta de cero a su valor; al final queda el texto exacto
+function count(e){const t=e.dataset.t||(e.dataset.t=e.textContent),q=t.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);if(calm||!q)return;const v=+q[2].replace(/,/g,''),k=(q[2].split('.')[1]||'').length,t0=performance.now(),id=e.run=(e.run||0)+1;
+ const step=z=>{if(e.run!==id)return;const p=Math.min(1,Math.max(0,(z-t0)/1100)),w=1-Math.pow(1-p,3);e.textContent=p<1?q[1]+(v*w).toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k})+q[3]:t;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{if(e.run===id){e.run++;e.textContent=t}},1500)}
+let lastPer='',lastAud='',tm=0;
 const S={per:'todo',met:'vis',red:'ig',aud:'ig',m:8},O={per:Object.entries(P).map(([k,v])=>[k,v[0]]),met:Object.entries(D).map(([k,v])=>[k,v.n]),red:[['ig','Instagram'],['fb','Facebook'],['dos','Ambas']],aud:[['ig','Instagram'],['fb','Facebook']]};
 const f=x=>x.toLocaleString('en-US'),mil=x=>(x/1000).toFixed(1)+' mil',sg=x=>'+'+f(x),sum=(a,i,j)=>a.slice(i,j).reduce((p,q)=>p+q,0);
 const val=(k,r,x)=>k==='vis'?(r==='fb'?mil(x):f(x)):k==='seg'?sg(x):f(x);
@@ -79,21 +89,28 @@ function draw(){
  for(const k in O)$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));
  const [,i,j,pt]=P[S.per];$('pt').textContent=pt;
  const fbS=S.per==='todo'?161:sum(D.seg.fb,i,j);
- $('kpi').innerHTML=[['pe',f(sum(D.vis.ig,i,j)),'vistas en Instagram'],['li',mil(sum(D.vis.fb,i,j)),'vistas en Facebook, aprox.'],['pu',sg(sum(D.seg.ig,i,j)),'seguidores netos en Instagram'],['wh',sg(fbS),'seguidores netos en Facebook']].map(q=>`<div class="c ${q[0]}"><div class="n">${q[1]}</div>${q[2]}</div>`).join('');
+ if(lastPer!==S.per)$('kpi').innerHTML=[['pe',f(sum(D.vis.ig,i,j)),'vistas en Instagram'],['li',mil(sum(D.vis.fb,i,j)),'vistas en Facebook, aprox.'],['pu',sg(sum(D.seg.ig,i,j)),'seguidores netos en Instagram'],['wh',sg(fbS),'seguidores netos en Facebook']].map(q=>`<div class="c ${q[0]}"><div class="n">${q[1]}</div>${q[2]}</div>`).join('');
+ if(lastPer!==S.per){lastPer=S.per;$('kpi').querySelectorAll('.n').forEach(count)}
  const d=D[S.met],R=S.red==='dos'?['ig','fb']:[S.red],mx=Math.max(...R.flatMap(r=>d[r]));
  const sh=x=>S.met==='vis'?(x/1000).toFixed(x<99950?1:0):x;
  [...$('chart').children].forEach((b,m)=>{b.setAttribute('aria-pressed',m===S.m);b.className=m>=i&&m<j?'':'off';b.setAttribute('aria-label',M[m]+': '+R.map(r=>(r==='ig'?'Instagram ':'Facebook ')+val(S.met,r,d[r][m])).join(', '));
-  b.firstChild.innerHTML=R.map(r=>`<span class="${r==='fb'?'f':''}">${R.length<2?`<i>${sh(d[r][m])}</i>`:''}<b style="height:${Math.max(1,d[r][m]/mx*88)}%"></b></span>`).join('')});
+  const q=b.firstChild;if(q.children.length!==R.length)q.innerHTML=R.map(()=>'<span><i></i><b style="height:0"></b></span>').join('');q.offsetHeight;
+  R.forEach((r,x)=>{const e=q.children[x];e.className=r==='fb'?'f':'';e.firstChild.textContent=R.length<2?sh(d[r][m]):'';e.lastChild.style.height=Math.max(1,d[r][m]/mx*88)+'%'})});
  $('key').innerHTML=R.map(r=>`<span style="--k:${r==='ig'?'var(--pu)':'#F08A63'}">${r==='ig'?(S.met==='msj'?'Instagram Direct':'Instagram'):(S.met==='msj'?'Messenger':'Facebook')}${S.met==='vis'?', miles de vistas':''}</span>`).join('')+'<span style="--k:var(--ink)">Mes con campaña</span>';
  const m=S.m;$('dn').textContent=M[m];$('dl').innerHTML=[['Vistas en Instagram',val('vis','ig',D.vis.ig[m])],['Vistas en Facebook',val('vis','fb',D.vis.fb[m])],['Seguidores netos en Instagram',sg(D.seg.ig[m])],['Seguidores netos en Facebook',sg(D.seg.fb[m])],['Conversaciones en Instagram Direct',D.msj.ig[m]],['Conversaciones en Messenger',D.msj.fb[m]]].map(q=>`<div><dt>${q[0]}</dt><dd>${q[1]}</dd></div>`).join('');$('dt').textContent=N[m];
  $('mn').textContent=S.met==='msj'?'En el año escribieron 43 personas distintas por Instagram Direct y 103 por Messenger. Es menos que la suma de meses porque cada persona se cuenta una sola vez.':S.met==='seg'?'Hoy hay 629 seguidores en Instagram (647 nuevos y 66 bajas en el año) y 5,584 en Facebook (235 nuevos y 74 bajas).':'Sin campañas, Facebook pasó de 5.9 mil vistas al mes (abril a octubre, sin julio) a 25.5 mil (noviembre y diciembre).';
  const a=A[S.aud],row=(n,p,x)=>`<div class="row"><span>${n}</span><div><u style="width:${p/x*100}%"></u></div><b>${p.toFixed(1)}%</b></div>`;
- $('at').textContent=a.t;$('age').innerHTML=['18 a 24','25 a 34','35 a 44','45 a 54','55 a 64','65 o más'].map((n,q)=>row(n,a.e[q],40)).join('');$('city').innerHTML=a.c.map(q=>row(q[0],q[1],14)).join('');
+ if(lastAud!==S.aud){lastAud=S.aud;$('at').textContent=a.t;$('age').innerHTML=['18 a 24','25 a 34','35 a 44','45 a 54','55 a 64','65 o más'].map((n,q)=>row(n,a.e[q],40)).join('');$('city').innerHTML=a.c.map(q=>row(q[0],q[1],14)).join('');if(!calm)for(const u of document.querySelectorAll('.row u')){const w=u.style.width;u.style.width=0;u.offsetWidth;u.style.width=w}}
 }
-for(const k in O){$(k).innerHTML=O[k].map(q=>`<button type="button" id="${k}-${q[0]}" data-v="${q[0]}">${q[1]}</button>`).join('');$(k).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=b.dataset.v;if(k==='per'){const[,i,j]=P[S.per];if(S.m<i||S.m>=j)S.m=S.per==='a'?2:8}draw()}}}
+function stop(){clearTimeout(tm);tm=0;$('play').textContent='Reproducir el año';const g=$('prog');if(g)g.hidden=true}
+function play(m){S.m=m;draw();const g=$('prog');g.hidden=false;g.firstChild.style.width=(m+1)/12*100+'%';tm=setTimeout(()=>m<11?play(m+1):stop(),2600)}
+$('play').onclick=()=>{if(tm)return stop();S.per='todo';$('play').textContent='Detener';if(innerWidth<760)$('chart').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});play(0)};
+for(const k in O){$(k).innerHTML=O[k].map(q=>`<button type="button" id="${k}-${q[0]}" data-v="${q[0]}">${q[1]}</button>`).join('');$(k).onclick=e=>{const b=e.target.closest('button');if(b){stop();S[k]=b.dataset.v;if(k==='per'){const[,i,j]=P[S.per];if(S.m<i||S.m>=j)S.m=S.per==='a'?2:8}draw()}}}
 $('chart').innerHTML=M.map((n,m)=>`<button type="button" id="m-${m}"><div class="co"></div>${n.slice(0,3)}<em class="${camp.includes(m)?'on':''}"></em></button>`).join('');
-$('chart').onclick=e=>{const b=e.target.closest('button');if(b){S.m=+b.id.slice(2);draw()}};
-$('det').innerHTML='<div class="nav"><button type="button" id="prev" aria-label="Mes anterior">←</button><h3 id="dn"></h3><button type="button" id="next" aria-label="Mes siguiente">→</button></div><dl id="dl"></dl><p id="dt"></p>';
-const mv=s=>{S.m=(S.m+s+12)%12;const[,i,j]=P[S.per];if(S.m<i||S.m>=j)S.per='todo';draw()};$('prev').onclick=()=>mv(-1);$('next').onclick=()=>mv(1);
-draw()
+$('chart').onclick=e=>{const b=e.target.closest('button');if(b){stop();S.m=+b.id.slice(2);draw()}};
+$('det').innerHTML='<div class="nav"><button type="button" id="prev" aria-label="Mes anterior">←</button><h3 id="dn"></h3><button type="button" id="next" aria-label="Mes siguiente">→</button></div><dl id="dl"></dl><p id="dt"></p><div id="prog" hidden><i></i></div>';
+const mv=s=>{stop();S.m=(S.m+s+12)%12;const[,i,j]=P[S.per];if(S.m<i||S.m>=j)S.per='todo';draw()};$('prev').onclick=()=>mv(-1);$('next').onclick=()=>mv(1);
+draw();
+if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('pre');x.target.querySelectorAll('.n').forEach(count);io.unobserve(x.target)}}),{threshold:.18});
+ document.querySelectorAll('main .band').forEach((b,i)=>{if(i){b.classList.add('pre');io.observe(b)}})}
 }</script></body></html>
